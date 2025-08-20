@@ -1,0 +1,98 @@
+/* Reset some defaults */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111827; 
+  padding: 2rem 3rem;
+  border-bottom: 8px solid red; 
+  flex-wrap: wrap; /* allow wrapping on small screens */
+}
+
+.text-news {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: red;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 1rem; /* space when stacked */
+}
+
+.nav {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap; /* wrap links if needed */
+}
+
+.nav a {
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #e5e7eb; 
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: red;
+  transition: width 0.3s ease;
+}
+
+.nav a:hover {
+  color: red;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* Responsive for tablets and mobile */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column; /* stack logo and nav */
+    align-items: flex-start;
+    padding: 1.5rem;
+  }
+
+  .text-news {
+    font-size: 1.5rem;
+  }
+
+  .nav {
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .nav a {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .text-news {
+    font-size: 1.2rem;
+  }
+
+  .nav {
+    flex-direction: column; /* stack links vertically */
+    gap: 1rem;
+  }
+
+  .nav a {
+    font-size: 0.95rem;
+  }
+}
