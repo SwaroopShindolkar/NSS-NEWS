@@ -1,19 +1,25 @@
 import React from "react";
 import "./Header.css";
 import { Link } from "react-router-dom";
+import LanguageSelector from "./LangaugeSelector";
+import { useTranslation } from "react-i18next";
+
 const Header = () => {
+  const { t } = useTranslation(); 
+
   return (
     <div className="container">
-      <h1 className="text-news">NSS NEWS</h1>
+      <h1 className="text-news">{t("welcome")}</h1> 
       <nav className="nav">
+        <LanguageSelector />
         <Link to="/" className="nav-home">
-          Home
+          {t("latestNews")}
         </Link>
         <Link to="/about" className="nav-about">
-          About
+          {t("about")}
         </Link>
         <Link to="/contact" className="nav-contact">
-          Contact
+          {t("contact")}
         </Link>
       </nav>
     </div>
